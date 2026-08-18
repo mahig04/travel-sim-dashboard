@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelSIM Sales Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="dashboard">
+
+    <!-- HEADER: Title + a "Live" status pill -->
+    <header class="dashboard-header">
+      <div class="header-text">
+        <p class="eyebrow">Live &middot; Global Roaming Sales</p>
+        <h1>TravelSIM Sales Dashboard</h1>
+        <p class="subtitle">Sales performance across every destination we cover.</p>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot"></span>
+        <span id="statusText">Connecting&hellip;</span>
+      </div>
+    </header>
+
+    <!-- KPI CARDS: each has an id that script.js will fill with real numbers -->
+    <section class="cards" id="cardsSection">
+      <article class="card" data-kpi="units">
+        <p class="card-label">Total SIMs Sold</p>
+        <h2 class="card-value" id="totalUnits">&ndash;</h2>
+        <span class="card-foot">Across all destinations</span>
+      </article>
+
+      <article class="card" data-kpi="revenue">
+        <p class="card-label">Total Revenue</p>
+        <h2 class="card-value" id="totalRevenue">&ndash;</h2>
+        <span class="card-foot">Net of discounts</span>
+      </article>
+
+      <article class="card" data-kpi="activation">
+        <p class="card-label">Activation Rate</p>
+        <h2 class="card-value" id="activationRate">&ndash;</h2>
+        <span class="card-foot" id="activationStatus">Calculating&hellip;</span>
+      </article>
+
+      <article class="card" data-kpi="aov">
+        <p class="card-label">Avg. Order Value</p>
+        <h2 class="card-value" id="avgOrderValue">&ndash;</h2>
+        <span class="card-foot">Per transaction</span>
+      </article>
+
+      <article class="card card-wide" data-kpi="top-product">
+        <p class="card-label">Best-Selling Plan</p>
+        <h2 class="card-value card-value-text" id="topProduct">&ndash;</h2>
+        <span class="card-foot">Highest unit sales this period</span>
+      </article>
+    </section>
+
+    <!-- INSIGHT PANEL: auto-generated summary sentence -->
+    <section class="panel">
+      <div class="panel-heading">
+        <span class="panel-index">01</span>
+        <h3>Sales Insight</h3>
+      </div>
+      <p id="insightText">Fetching live figures from the database&hellip;</p>
+    </section>
+
+    <footer class="dashboard-footer">
+      <p>Data served live via Supabase REST API &middot; Built for GLA University Summer Bootcamp 2026</p>
+    </footer>
+
+  </main>
+
+  <!-- script.api.js talks to Supabase. script.js updates the screen. -->
+  <script src="script.api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
