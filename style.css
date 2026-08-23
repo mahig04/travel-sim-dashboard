@@ -13,11 +13,11 @@
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
- 
+
 * {
   box-sizing: border-box;
 }
- 
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -29,7 +29,7 @@ body {
   font-family: var(--font-body);
   padding: 48px 24px 64px;
 }
- 
+
 .dashboard {
   max-width: 1080px;
   margin: 0 auto;
@@ -37,9 +37,9 @@ body {
   flex-direction: column;
   gap: 28px;
 }
- 
+
 /* ---------- Header ---------- */
- 
+
 .dashboard-header {
   display: flex;
   justify-content: space-between;
@@ -49,7 +49,7 @@ body {
   border-bottom: 1px solid var(--card-border);
   padding-bottom: 28px;
 }
- 
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -58,7 +58,7 @@ body {
   color: var(--accent);
   margin: 0 0 10px;
 }
- 
+
 .dashboard-header h1 {
   font-family: var(--font-display);
   font-size: 34px;
@@ -66,14 +66,44 @@ body {
   margin: 0 0 8px;
   letter-spacing: -0.01em;
 }
- 
+
 .subtitle {
   margin: 0;
   color: var(--text-muted);
   font-size: 15px;
   max-width: 40ch;
 }
- 
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-filter label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.date-filter input[type="date"] {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color-scheme: dark;
+}
+
 .status-pill {
   display: flex;
   align-items: center;
@@ -87,7 +117,7 @@ body {
   border-radius: 999px;
   white-space: nowrap;
 }
- 
+
 .status-dot {
   width: 7px;
   height: 7px;
@@ -95,26 +125,26 @@ body {
   background: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
- 
+
 .status-pill.is-error {
   background: var(--warn-soft);
   border-color: rgba(255, 107, 94, 0.35);
   color: var(--warn);
 }
- 
+
 .status-pill.is-error .status-dot {
   background: var(--warn);
   box-shadow: 0 0 0 3px var(--warn-soft);
 }
- 
+
 /* ---------- KPI Cards ---------- */
- 
+
 .cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
- 
+
 .card {
   background: var(--card);
   border: 1px solid var(--card-border);
@@ -125,23 +155,55 @@ body {
   gap: 10px;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
- 
+
 .card:hover {
   border-color: rgba(34, 211, 184, 0.4);
   transform: translateY(-2px);
 }
- 
+
 .card-wide {
   grid-column: span 2;
 }
- 
+
+.card-hero {
+  border-color: rgba(34, 211, 184, 0.5);
+  background: linear-gradient(160deg, rgba(34, 211, 184, 0.09), var(--card) 55%);
+  position: relative;
+}
+
+.card-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 2px;
+}
+
+.card-hero .card-value {
+  font-size: 34px;
+  color: var(--accent);
+}
+
+.status-dot-inline {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--text-muted);
+  vertical-align: middle;
+}
+
 .card-label {
   margin: 0;
   font-size: 13px;
   color: var(--text-muted);
   font-weight: 500;
 }
- 
+
 .card-value {
   margin: 0;
   font-family: var(--font-mono);
@@ -149,43 +211,53 @@ body {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
- 
+
 .card-value-text {
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
   line-height: 1.3;
 }
- 
+
 .card-foot {
   font-size: 12.5px;
   color: var(--text-muted);
 }
- 
+
 .card-foot.positive {
   color: var(--accent);
 }
- 
+
+.card-foot.positive .status-dot-inline {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 .card-foot.negative {
   color: var(--warn);
 }
- 
+
+.card-foot.negative .status-dot-inline {
+  background: var(--warn);
+  box-shadow: 0 0 0 3px var(--warn-soft);
+}
+
 /* ---------- Insight Panel ---------- */
- 
+
 .panel {
   background: var(--bg-soft);
   border: 1px solid var(--card-border);
   border-radius: 14px;
   padding: 24px;
 }
- 
+
 .panel-heading {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
 }
- 
+
 .panel-index {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -194,36 +266,36 @@ body {
   border-radius: 6px;
   padding: 2px 7px;
 }
- 
+
 .panel h3 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 600;
 }
- 
+
 .panel p {
   margin: 0;
   color: var(--text-muted);
   font-size: 14.5px;
   line-height: 1.6;
 }
- 
+
 /* ---------- Footer ---------- */
- 
+
 .dashboard-footer {
   text-align: center;
   padding-top: 8px;
 }
- 
+
 .dashboard-footer p {
   margin: 0;
   font-size: 12.5px;
   color: var(--text-muted);
 }
- 
+
 /* ---------- Responsive ---------- */
- 
+
 @media (max-width: 860px) {
   .cards {
     grid-template-columns: repeat(2, 1fr);
@@ -232,7 +304,7 @@ body {
     grid-column: span 2;
   }
 }
- 
+
 @media (max-width: 560px) {
   body {
     padding: 32px 16px 48px;
@@ -247,7 +319,7 @@ body {
     font-size: 26px;
   }
 }
- 
+
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
