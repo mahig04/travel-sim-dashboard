@@ -12,16 +12,23 @@
 <body>
   <main class="dashboard">
 
-    <!-- HEADER: Title + a "Live" status pill -->
+    <!-- HEADER: Title + Date Filter + Live status pill -->
     <header class="dashboard-header">
       <div class="header-text">
         <p class="eyebrow">Live &middot; Global Roaming Sales</p>
         <h1>TravelSIM Sales Dashboard</h1>
         <p class="subtitle">Sales performance across every destination we cover.</p>
       </div>
-      <div class="status-pill" id="statusPill">
-        <span class="status-dot"></span>
-        <span id="statusText">Connecting&hellip;</span>
+
+      <div class="header-controls">
+        <div class="date-filter">
+          <label for="reportDate">Report Date</label>
+          <input type="date" id="reportDate" min="2026-01-01" max="2026-05-31" value="2026-05-25" />
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot"></span>
+          <span id="statusText">Connecting&hellip;</span>
+        </div>
       </div>
     </header>
 
@@ -30,7 +37,7 @@
       <article class="card" data-kpi="units">
         <p class="card-label">Total SIMs Sold</p>
         <h2 class="card-value" id="totalUnits">&ndash;</h2>
-        <span class="card-foot">Across all destinations</span>
+        <span class="card-foot">On selected date</span>
       </article>
 
       <article class="card" data-kpi="revenue">
@@ -54,7 +61,7 @@
       <article class="card card-wide" data-kpi="top-product">
         <p class="card-label">Best-Selling Plan</p>
         <h2 class="card-value card-value-text" id="topProduct">&ndash;</h2>
-        <span class="card-foot">Highest unit sales this period</span>
+        <span class="card-foot">Highest unit sales this date</span>
       </article>
     </section>
 
